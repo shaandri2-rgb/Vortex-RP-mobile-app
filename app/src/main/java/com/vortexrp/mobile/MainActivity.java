@@ -105,7 +105,7 @@ public class MainActivity extends Activity {
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
-        prefs = getSharedPreferences("vortex_launcher_v3", MODE_PRIVATE);
+        prefs = getSharedPreferences("black_roleplay_launcher_v1", MODE_PRIVATE);
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
         loadServers();
@@ -203,7 +203,7 @@ public class MainActivity extends Activity {
 
         LinearLayout brand = column();
         brand.setPadding(dp(11), 0, 0, 0);
-        brand.addView(label("VORTEX RP", 16, Color.WHITE, true));
+        brand.addView(label("BLACK ROLEPLAY", 16, Color.WHITE, true));
         brand.addView(label("SAN ANDREAS MULTIPLAYER", 8, MUTED, true));
         bar.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
 
@@ -348,7 +348,7 @@ public class MainActivity extends Activity {
         eyebrow.setGravity(Gravity.CENTER);
         page.addView(eyebrow);
 
-        TextView title = label("VORTEX RP", 35, Color.WHITE, true);
+        TextView title = label("BLACK ROLEPLAY", 35, Color.WHITE, true);
         title.setGravity(Gravity.CENTER);
         title.setLetterSpacing(0.08f);
         title.setPadding(0, dp(3), 0, 0);
@@ -464,11 +464,11 @@ public class MainActivity extends Activity {
 
         if (newsItems.length() > 0) {
             gap(page, 18);
-            TextView newsHeading = label("LATEST VORTEX NEWS", 9, MUTED, true);
+            TextView newsHeading = label("LATEST BLACK ROLEPLAY NEWS", 9, MUTED, true);
             page.addView(newsHeading);
             JSONObject first = newsItems.optJSONObject(0);
             if (first != null) {
-                TextView newsTitle = label(first.optString("title", "VORTEX update"), 11, Color.WHITE, true);
+                TextView newsTitle = label(first.optString("title", "BLACK ROLEPLAY update"), 11, Color.WHITE, true);
                 newsTitle.setPadding(0, dp(7), 0, dp(2));
                 page.addView(newsTitle);
                 TextView newsBody = label(first.optString("body", first.optString("description", "")),
@@ -502,7 +502,7 @@ public class MainActivity extends Activity {
 
     private void renderServers() {
         page.removeAllViews();
-        heading("SERVER BROWSER", "CHOOSE A SERVER AND CONNECT TO VORTEX RP");
+        heading("SERVER BROWSER", "CHOOSE A SERVER AND CONNECT TO BLACK ROLEPLAY");
 
         LinearLayout toolbar = row();
         String[] filters = {"ALL", "FAVORITES", "HOSTED"};
@@ -689,7 +689,7 @@ public class MainActivity extends Activity {
     private void showAddServerDialog() {
         LinearLayout form = column();
         form.setPadding(dp(10), dp(5), dp(10), 0);
-        EditText name = edit("Server name", "VORTEX RP", InputType.TYPE_CLASS_TEXT);
+        EditText name = edit("Server name", "BLACK ROLEPLAY", InputType.TYPE_CLASS_TEXT);
         EditText host = edit("IP address or hostname", "", InputType.TYPE_CLASS_TEXT);
         EditText port = edit("Port", "7777", InputType.TYPE_CLASS_NUMBER);
         form.addView(name);
@@ -767,10 +767,12 @@ public class MainActivity extends Activity {
             String legacyHost = prefs.getString("server_host", "").trim();
             int legacyPort = prefs.getInt("server_port", 7777);
             if (!legacyHost.isEmpty()) {
-                servers.add(new ServerEntry("VORTEX RP", legacyHost, legacyPort, true));
-                saveServers();
-                prefs.edit().putString("selected_server", legacyHost + ":" + legacyPort).apply();
+                servers.add(new ServerEntry("BLACK ROLEPLAY", legacyHost, legacyPort, true));
+            } else {
+                servers.add(new ServerEntry("BLACK ROLEPLAY", "51.68.107.75", 22549, true));
             }
+            saveServers();
+            prefs.edit().putString("selected_server", servers.get(0).address()).apply();
         }
     }
 
@@ -866,7 +868,7 @@ public class MainActivity extends Activity {
                 connection = (HttpURLConnection) url.openConnection();
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(15000);
-                connection.setRequestProperty("User-Agent", "VORTEX-RP-Launcher/3.1");
+                connection.setRequestProperty("User-Agent", "BLACK-ROLEPLAY-Launcher/1.0");
                 int status = connection.getResponseCode();
                 if (status < 200 || status >= 300) throw new IllegalStateException("Directory returned HTTP " + status);
                 java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
@@ -1372,7 +1374,7 @@ public class MainActivity extends Activity {
             card("SAFETY",
                     "Only install files you have permission to use. Backups are created before replacing files when the selected folder provider allows it. The installer does not install APKs, scripts or native libraries.");
         }
-        card("ABOUT VORTEX", "VORTEX RP • Android launcher\nNot affiliated with Rockstar Games or Take-Two Interactive.");
+        card("ABOUT BLACK ROLEPLAY", "VORTEX RP • Android launcher\nNot affiliated with Rockstar Games or Take-Two Interactive.");
     }
 
     private void addValueSetting(LinearLayout parent, String title, String key, String fallback) {
@@ -1806,7 +1808,7 @@ public class MainActivity extends Activity {
                 connection = (HttpURLConnection) url.openConnection();
                 connection.setConnectTimeout(10000);
                 connection.setReadTimeout(12000);
-                connection.setRequestProperty("User-Agent", "VORTEX-RP-Launcher/3.1");
+                connection.setRequestProperty("User-Agent", "BLACK-ROLEPLAY-Launcher/1.0");
                 if (connection.getResponseCode() < 200 || connection.getResponseCode() >= 300)
                     throw new IllegalStateException("News feed returned HTTP " + connection.getResponseCode());
                 java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
@@ -1841,7 +1843,7 @@ public class MainActivity extends Activity {
 
     private void copyText(String value, String message) {
         ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-        clipboard.setPrimaryClip(ClipData.newPlainText("VORTEX RP", value));
+        clipboard.setPrimaryClip(ClipData.newPlainText("BLACK ROLEPLAY", value));
         toast(message);
     }
 

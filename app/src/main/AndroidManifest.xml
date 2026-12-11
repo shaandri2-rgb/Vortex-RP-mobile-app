@@ -16,7 +16,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Test launcher"
+        android:label="BLACK ROLEPLAY"
         android:supportsRtl="true"
         android:usesCleartextTraffic="false"
         android:theme="@style/AppTheme">

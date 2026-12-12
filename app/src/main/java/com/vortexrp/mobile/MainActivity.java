@@ -344,140 +344,99 @@ public class MainActivity extends Activity {
         ServerEntry selected = selectedServer();
         boolean resourcesReady = GameResourcesManager.hasInstalledData(this);
 
-        // Profile / launcher hero, adapted from the supplied BLACK ROLEPLAY desktop reference.
-        LinearLayout intro = column();
-        intro.setPadding(dp(15), dp(16), dp(15), dp(15));
-        intro.setBackground(gradient(Color.rgb(29, 20, 42), Color.rgb(16, 15, 25), 16));
+        // Mobile adaptation of the supplied BLACK ROLEPLAY launcher reference.
+        LinearLayout brandPanel = column();
+        brandPanel.setPadding(dp(16), dp(15), dp(16), dp(15));
+        brandPanel.setBackground(gradient(Color.rgb(24, 18, 34), Color.rgb(13, 12, 21), 15));
+
         LinearLayout brandRow = row();
-        TextView emblem = label("B", 27, Color.WHITE, true);
+        TextView emblem = label("B", 29, Color.WHITE, true);
         emblem.setGravity(Gravity.CENTER);
-        emblem.setBackground(gradient(RED, PURPLE, 10));
-        brandRow.addView(emblem, new LinearLayout.LayoutParams(dp(48), dp(48)));
+        emblem.setBackground(gradient(Color.rgb(45, 38, 57), Color.rgb(25, 23, 37), 10));
+        brandRow.addView(emblem, new LinearLayout.LayoutParams(dp(52), dp(52)));
         LinearLayout brandText = column();
         brandText.setPadding(dp(11), 0, 0, 0);
-        brandText.addView(label("BLACK", 18, Color.WHITE, true));
-        brandText.addView(label("ROLE PLAY", 13, PURPLE, true));
+        brandText.addView(label("BLACK", 20, Color.WHITE, true));
+        brandText.addView(label("ROLE PLAY", 14, PURPLE, true));
         brandRow.addView(brandText, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView live = label(lastOnlineText(), 8, lastOnlineColor(), true);
-        live.setPadding(dp(8), dp(7), dp(8), dp(7));
-        live.setBackground(shape(PANEL_2, Color.rgb(77, 56, 96), 18));
-        brandRow.addView(live);
-        intro.addView(brandRow);
+        brandRow.addView(label("●  " + lastOnlineText(), 9, lastOnlineColor(), true));
+        brandPanel.addView(brandRow);
 
         TextView welcome = label("BLACK ROLE PLAY", 22, Color.WHITE, true);
-        welcome.setPadding(0, dp(17), 0, dp(2));
-        intro.addView(welcome);
-        intro.addView(label("ქართული Roleplay თავგადასავალი იწყება აქ.", 11,
-                Color.rgb(205, 190, 216), false));
-        LinearLayout.LayoutParams introLp = new LinearLayout.LayoutParams(-1, -2);
-        introLp.setMargins(0, dp(3), 0, dp(12));
-        page.addView(intro, introLp);
+        welcome.setPadding(0, dp(16), 0, dp(3));
+        brandPanel.addView(welcome);
+        brandPanel.addView(label("ერთად ყველაზე რეალისტური RP-თვის!", 11,
+                Color.rgb(210, 199, 220), false));
+        LinearLayout.LayoutParams brandLp = new LinearLayout.LayoutParams(-1, -2);
+        brandLp.setMargins(0, 0, 0, dp(11));
+        page.addView(brandPanel, brandLp);
 
-        // Featured artwork panel: graphic treatment remains crisp on every phone size.
-        LinearLayout feature = column();
-        feature.setPadding(dp(16), dp(18), dp(16), dp(17));
-        feature.setBackground(gradient(Color.rgb(154, 34, 57), Color.rgb(45, 24, 56), 15));
-        TextView featureTag = label("LOS SANTOS  •  GEORGIA ROLEPLAY", 8,
-                Color.rgb(255, 220, 226), true);
-        feature.addView(featureTag);
-        TextView featureTitle = label("YOUR STORY.\nYOUR CITY.", 29, Color.WHITE, true);
-        featureTitle.setLineSpacing(0, 0.95f);
-        featureTitle.setPadding(0, dp(30), 0, dp(4));
-        feature.addView(featureTitle);
-        feature.addView(label("Build your name. Find your people. Make it count.", 9,
-                Color.rgb(255, 225, 229), false));
-        LinearLayout.LayoutParams featureLp = new LinearLayout.LayoutParams(-1, dp(190));
-        featureLp.setMargins(0, 0, 0, dp(11));
-        page.addView(feature, featureLp);
-
-        // Community/news tiles inspired by the two stacked right-hand cards in the reference.
-        LinearLayout telegram = column();
-        telegram.setPadding(dp(14), dp(13), dp(14), dp(13));
-        telegram.setBackground(gradient(Color.rgb(23, 73, 103), Color.rgb(23, 34, 61), 13));
-        telegram.addView(label("✈  COMMUNITY UPDATES", 8, Color.rgb(161, 221, 255), true));
-        telegram.addView(label("Join our Telegram", 16, Color.WHITE, true));
-        telegram.addView(label("Announcements, updates and important news.", 9,
-                Color.rgb(201, 215, 231), false));
-        telegram.setOnClickListener(v -> openUrl("https://t.me/"));
-        LinearLayout.LayoutParams telegramLp = new LinearLayout.LayoutParams(-1, -2);
-        telegramLp.setMargins(0, 0, 0, dp(9));
-        page.addView(telegram, telegramLp);
-
-        LinearLayout cars = column();
-        cars.setPadding(dp(14), dp(13), dp(14), dp(13));
-        cars.setBackground(gradient(Color.rgb(18, 79, 77), Color.rgb(23, 35, 48), 13));
-        cars.addView(label("MEET THE CITY", 8, Color.rgb(143, 235, 210), true));
-        cars.addView(label("Cars. Jobs. Properties.", 16, Color.WHITE, true));
-        cars.addView(label("A world of roleplay is waiting for you.", 9,
-                Color.rgb(193, 220, 214), false));
-        LinearLayout.LayoutParams carsLp = new LinearLayout.LayoutParams(-1, -2);
-        carsLp.setMargins(0, 0, 0, dp(12));
-        page.addView(cars, carsLp);
-
-        // Compact server information row.
+        // Server information strip, matching the reference's three compact counters.
         LinearLayout stats = row();
-        stats.setPadding(dp(8), dp(12), dp(8), dp(12));
-        stats.setBackground(shape(PANEL, Color.rgb(65, 49, 83), 13));
+        stats.setPadding(dp(7), dp(12), dp(7), dp(12));
+        stats.setBackground(shape(PANEL, Color.rgb(74, 54, 94), 13));
         LinearLayout online = column();
         online.setGravity(Gravity.CENTER);
-        online.addView(label(selected == null || selected.info == null ? "—" :
-                String.valueOf(selected.info.players), 17, PURPLE, true));
-        online.addView(label("ONLINE", 8, MUTED, true));
+        online.addView(label(selected == null || selected.info == null ? "0" :
+                String.valueOf(selected.info.players), 18, PURPLE, true));
+        online.addView(label("ONLINE", 8, Color.WHITE, true));
         stats.addView(online, new LinearLayout.LayoutParams(0, -2, 1));
 
-        View statDivider1 = new View(this);
-        statDivider1.setBackgroundColor(Color.rgb(67, 56, 80));
-        stats.addView(statDivider1, new LinearLayout.LayoutParams(dp(1), dp(34)));
+        View dividerOne = new View(this);
+        dividerOne.setBackgroundColor(Color.rgb(73, 60, 88));
+        stats.addView(dividerOne, new LinearLayout.LayoutParams(dp(1), dp(34)));
 
         LinearLayout ip = column();
         ip.setGravity(Gravity.CENTER);
         ip.addView(label("SERVER IP", 8, MUTED, true));
-        ip.addView(label(selected == null ? "Not selected" : selected.address(), 10, Color.WHITE, true));
+        ip.addView(label(selected == null ? "black-rp.ge" : selected.address(), 10, Color.WHITE, true));
         stats.addView(ip, new LinearLayout.LayoutParams(0, -2, 1));
 
-        View statDivider2 = new View(this);
-        statDivider2.setBackgroundColor(Color.rgb(67, 56, 80));
-        stats.addView(statDivider2, new LinearLayout.LayoutParams(dp(1), dp(34)));
+        View dividerTwo = new View(this);
+        dividerTwo.setBackgroundColor(Color.rgb(73, 60, 88));
+        stats.addView(dividerTwo, new LinearLayout.LayoutParams(dp(1), dp(34)));
 
         LinearLayout version = column();
         version.setGravity(Gravity.CENTER);
-        version.addView(label("VERSION", 8, MUTED, true));
+        version.addView(label("CLIENT", 8, MUTED, true));
         version.addView(label("v1.0", 11, Color.WHITE, true));
         stats.addView(version, new LinearLayout.LayoutParams(0, -2, 1));
         LinearLayout.LayoutParams statsLp = new LinearLayout.LayoutParams(-1, -2);
-        statsLp.setMargins(0, 0, 0, dp(12));
+        statsLp.setMargins(0, 0, 0, dp(10));
         page.addView(stats, statsLp);
+        stats.setOnClickListener(v -> {
+            if (selected != null) copyText(selected.address(), "Server address copied.");
+        });
 
-        // Player profile card.
         LinearLayout profile = row();
         profile.setPadding(dp(12), dp(10), dp(12), dp(10));
         profile.setBackground(shape(PANEL, Color.rgb(55, 47, 69), 12));
-        TextView person = label("●", 18, Color.rgb(224, 207, 242), true);
+        TextView person = label("●", 20, Color.rgb(224, 207, 242), true);
         profile.addView(person);
         LinearLayout player = column();
         player.setPadding(dp(10), 0, 0, 0);
-        player.addView(label("PLAYER", 8, MUTED, true));
+        player.addView(label("მომხმარებელი", 8, MUTED, true));
         player.addView(label(nickname(), 12, Color.WHITE, true));
         profile.addView(player, new LinearLayout.LayoutParams(0, -2, 1));
         profile.addView(compactButton("EDIT", true, this::showNicknameDialog),
-                new LinearLayout.LayoutParams(dp(70), dp(35)));
+                new LinearLayout.LayoutParams(dp(72), dp(36)));
         LinearLayout.LayoutParams profileLp = new LinearLayout.LayoutParams(-1, -2);
-        profileLp.setMargins(0, 0, 0, dp(10));
+        profileLp.setMargins(0, 0, 0, dp(7));
         page.addView(profile, profileLp);
 
         TextView dataStatus = label(resourcesReady ? "●  GAME DATA READY" : "●  GAME DATA NOT INSTALLED",
                 9, resourcesReady ? GREEN : AMBER, true);
-        dataStatus.setPadding(dp(3), dp(3), dp(3), dp(5));
+        dataStatus.setPadding(dp(3), dp(5), dp(3), dp(4));
         page.addView(dataStatus);
 
         Button play = new Button(this);
-        play.setText("▶    PLAY");
+        play.setText("▶    ითამაშე");
         play.setAllCaps(false);
-        play.setTextSize(18);
+        play.setTextSize(19);
         play.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         play.setTextColor(Color.WHITE);
-        play.setElevation(dp(4));
-        play.setBackground(gradient(Color.rgb(175, 35, 238), Color.rgb(105, 35, 188), 14));
+        play.setElevation(dp(5));
+        play.setBackground(gradient(Color.rgb(177, 43, 244), Color.rgb(105, 31, 190), 13));
         play.setOnClickListener(v -> {
             ServerEntry current = selectedServer();
             if (current == null) {
@@ -494,12 +453,52 @@ public class MainActivity extends Activity {
                 showConnectDialog(current);
             }
         });
-        LinearLayout.LayoutParams playLp = new LinearLayout.LayoutParams(-1, dp(60));
-        playLp.setMargins(0, dp(3), 0, dp(9));
+        LinearLayout.LayoutParams playLp = new LinearLayout.LayoutParams(-1, dp(62));
+        playLp.setMargins(0, dp(2), 0, dp(7));
         page.addView(play, playLp);
 
-        Button browse = button("SERVER BROWSER", true, () -> showTab("SERVERS"));
-        Button install = button("DOWNLOAD / INSTALL GAME DATA", true, () -> showTab("DOWNLOADS"));
+        Button refresh = compactButton("↻  REFRESH SERVER STATUS", true, () -> refreshServers(true));
+        page.addView(refresh, new LinearLayout.LayoutParams(-1, dp(40)));
+        Button install = compactButton("DOWNLOAD / INSTALL GAME DATA", true, () -> showTab("DOWNLOADS"));
+        LinearLayout.LayoutParams installLp = new LinearLayout.LayoutParams(-1, dp(40));
+        installLp.setMargins(0, dp(5), 0, dp(13));
+        page.addView(install, installLp);
+
+        // Large editorial/news tiles mirror the image-led cards on the desktop launcher.
+        LinearLayout feature = column();
+        feature.setPadding(dp(16), dp(15), dp(16), dp(15));
+        feature.setBackground(gradient(Color.rgb(181, 40, 45), Color.rgb(64, 20, 51), 14));
+        feature.addView(label("BLACK ROLE PLAY  •  OFFICIAL", 8, Color.rgb(255, 220, 226), true));
+        TextView featureTitle = label("შენი ისტორია\nიწყება აქ", 27, Color.WHITE, true);
+        featureTitle.setPadding(0, dp(28), 0, dp(5));
+        feature.addView(featureTitle);
+        feature.addView(label("შექმენი შენი პერსონაჟი და დაიპყარი ქალაქი.", 10,
+                Color.rgb(255, 226, 229), false));
+        LinearLayout.LayoutParams featureLp = new LinearLayout.LayoutParams(-1, dp(176));
+        featureLp.setMargins(0, 0, 0, dp(9));
+        page.addView(feature, featureLp);
+
+        LinearLayout telegram = column();
+        telegram.setPadding(dp(14), dp(13), dp(14), dp(13));
+        telegram.setBackground(gradient(Color.rgb(18, 65, 105), Color.rgb(25, 30, 59), 13));
+        telegram.addView(label("✈  COMMUNITY", 8, Color.rgb(161, 221, 255), true));
+        telegram.addView(label("ჩვენი Telegram-ი", 17, Color.WHITE, true));
+        telegram.addView(label("სიახლეები, განცხადებები და განახლებები.", 9,
+                Color.rgb(201, 215, 231), false));
+        telegram.setOnClickListener(v -> openUrl("https://t.me/"));
+        LinearLayout.LayoutParams telegramLp = new LinearLayout.LayoutParams(-1, -2);
+        telegramLp.setMargins(0, 0, 0, dp(9));
+        page.addView(telegram, telegramLp);
+
+        LinearLayout cars = column();
+        cars.setPadding(dp(14), dp(13), dp(14), dp(13));
+        cars.setBackground(gradient(Color.rgb(17, 79, 77), Color.rgb(22, 35, 49), 13));
+        cars.addView(label("შეურთდი ჩვენს პროექტს", 8, Color.rgb(143, 235, 210), true));
+        cars.addView(label("მანქანები • ბიზნესი • უძრავი ქონება", 15, Color.WHITE, true));
+        cars.addView(label("შენი ქალაქი გელოდება.", 9, Color.rgb(193, 220, 214), false));
+        LinearLayout.LayoutParams carsLp = new LinearLayout.LayoutParams(-1, -2);
+        carsLp.setMargins(0, 0, 0, dp(10));
+        page.addView(cars, carsLp);
 
         if (newsItems.length() > 0) {
             JSONObject first = newsItems.optJSONObject(0);
@@ -513,32 +512,10 @@ public class MainActivity extends Activity {
                 news.addView(label(first.optString("body", first.optString("description", "")),
                         9, MUTED, false));
                 LinearLayout.LayoutParams newsLp = new LinearLayout.LayoutParams(-1, -2);
-                newsLp.setMargins(0, dp(4), 0, dp(8));
+                newsLp.setMargins(0, 0, 0, dp(8));
                 page.addView(news, newsLp);
             }
         }
-
-        TextView refresh = label("↻  REFRESH SERVER STATUS", 9,
-                Color.rgb(181, 156, 203), true);
-        refresh.setGravity(Gravity.CENTER);
-        refresh.setPadding(0, dp(10), 0, dp(12));
-        refresh.setOnClickListener(v -> {
-            refreshServers(true);
-            loadNews(true);
-        });
-        page.addView(refresh);
-    }
-
-    private int lastOnlineColor() {
-        ServerEntry s = selectedServer();
-        return s != null && s.info != null ? GREEN : AMBER;
-    }
-
-    private String lastOnlineText() {
-        ServerEntry s = selectedServer();
-        if (s == null) return "●  NO SERVER";
-        if (s.info == null) return "●  NOT VERIFIED";
-        return "●  " + s.info.players + " ONLINE";
     }
 
     private void renderServers() {

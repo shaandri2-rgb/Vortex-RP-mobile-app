@@ -207,7 +207,7 @@ public class MainActivity extends Activity {
         brand.addView(label("SAN ANDREAS MULTIPLAYER", 8, MUTED, true));
         bar.addView(brand, new LinearLayout.LayoutParams(0, -2, 1));
 
-        TextView status = label(lastOnlineText(), 8, lastOnlineColor(), true);
+        TextView status = label("BLACK ROLEPLAY", 8, Color.WHITE, true);
         status.setSingleLine(true);
         status.setPadding(dp(9), dp(7), dp(9), dp(7));
         status.setBackground(shape(PANEL_2, Color.rgb(67, 54, 84), 20));
@@ -359,7 +359,7 @@ public class MainActivity extends Activity {
         brandText.addView(label("BLACK", 20, Color.WHITE, true));
         brandText.addView(label("ROLE PLAY", 14, PURPLE, true));
         brandRow.addView(brandText, new LinearLayout.LayoutParams(0, -2, 1));
-        brandRow.addView(label("●  " + lastOnlineText(), 9, lastOnlineColor(), true));
+        brandRow.addView(label("●  BLACK ROLEPLAY", 9, Color.rgb(180, 120, 255), true));
         brandPanel.addView(brandRow);
 
         TextView welcome = label("BLACK ROLE PLAY", 22, Color.WHITE, true);
